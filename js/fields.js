@@ -15,6 +15,7 @@ window.fields = [[]];
 window.createField = function (property, charNum, content) {
 	const field = document.createElement("span");
 	field.classList.add("field", "char-" + charNum, property);
+	field.dataset.charNum = charNum;
 	field.title = property + " (character " + charNum + ")";
 
 	if (!content) {

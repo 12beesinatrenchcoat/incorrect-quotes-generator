@@ -65,6 +65,7 @@ window.addInput = function () {
 	// the character block, <div>
 	const charBlock = document.createElement("div");
 	charBlock.className = "character-block";
+	charBlock.dataset.charNum = charNum;
 
 	// character name input (child of topRow)
 	const nameInput = document.createElement("input");
