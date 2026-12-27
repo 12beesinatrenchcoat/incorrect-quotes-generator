@@ -63,6 +63,13 @@ a[href^="https"]::after
 	background: var(--bg-2)
 	border: 2px var(--gray-3) solid
 
+	.field::before
+		content: "#" attr(data-char-num)
+		font-size: 0.75em
+		font-weight: bold
+		vertical-align: super
+		margin-right: 0.15em
+
 /* character inputs. */
 .character-block
 	border: 2px var(--gray-3) solid
@@ -70,6 +77,10 @@ a[href^="https"]::after
 	margin: 0.25em
 	display: flex
 	flex-direction: column
+
+	&::before
+		content: "character #" attr(data-char-num)
+		font-weight: bold
 
 .name
 	width: 100%
