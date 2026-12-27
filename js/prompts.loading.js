@@ -99,31 +99,26 @@ const promptSetup = (p, key) => {
 
 // counting prompts. also disables the "generate prompt" button when there are no prompts.
 const promptCounter = document.querySelector("#prompt-count");
+const characterCounts = document.querySelector("#prompt-counts-by-characters");
 const generateQuoteButton = document.querySelector("#generate-quote");
 function updatePromptCounter() {
 	let count = 0;
-	runOnAllPrompts(window.filteredPrompts, () => {
-		count++;
-	});
+	characterCounts.replaceChildren();
+
+	for (const [charNum, group] of Object.entries(window.filteredPrompts)) {
+		// Keep zeroes caused by tag filters, but skip sets that were deselected.
+		if (prompts[charNum].length === 0) {
+			continue;
+		}
+
+		count += group.length;
+		const item = document.createElement("li");
+		item.textContent = `${charNum} character${charNum === "1" ? "" : "s"}: ${group.length}`;
+		characterCounts.append(item);
+	}
 
 	promptCounter.textContent = `${count > 0 ? count : "no"} prompt${count === 1 ? "" : "s"}`;
-
-	if (count === 0) {
-		generateQuoteButton.disabled = true;
-	} else {
-		generateQuoteButton.disabled = false;
-	}
-}
-
-/**
- * Runs a function on every prompt.
- * @param {function} callbackFn
- */
-function runOnAllPrompts(prompts, callbackFn) {
-	Object.keys(prompts).forEach(charNum => {
-		prompts[charNum].forEach(p => callbackFn(p));
-	});
-	return prompts;
+	generateQuoteButton.disabled = count === 0;
 }
 
 /**
@@ -189,6 +184,7 @@ function addTagToList(tagName) {
 			updateFilteredPrompts();
 		} else {
 			console.debug(`filtered out ${filterPromptsByTag(target.id)} prompts with tag ${target.id}!`);
+			updatePromptCounter();
 		}
 	});
 
@@ -216,7 +212,6 @@ function filterPromptsByTag(tag) {
 			return true;
 		});
 	});
-	updatePromptCounter();
 	return filteredCount;
 }
 
