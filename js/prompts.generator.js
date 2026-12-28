@@ -124,6 +124,11 @@ window.generateQuote = function () {
 	em.innerText = window.fetchedPromptSets[prompt.set].title;
 	about.appendChild(em);
 
+	const source = typeof prompt.source === "string" ? prompt.source.trim() : "";
+	if (source) {
+		about.append(", originally from " + source);
+	}
+
 	console.timeEnd("generateQuote");
 	console.groupEnd();
 };
