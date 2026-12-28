@@ -37,7 +37,7 @@ To preview a build, run `npm run preview` or `npx vite preview`.
 > [!WARNING]
 > The format for prompt sets is not final and very subject to change in the future.
 
-The [rawPromptSets](./rawPromptSets) directory contains the sets of prompts, each of which are formatted like:
+The [promptSets](./public/promptSets) directory contains the sets of prompts, each of which are formatted like:
 ```jsonc
 {
 	"title": "a title for this fine collection of prompts",
@@ -46,14 +46,20 @@ The [rawPromptSets](./rawPromptSets) directory contains the sets of prompts, eac
 	// object containing arrays
 	"prompts": {
 		"1": [ // prompts grouped by how many characters are in them
-			{ // text: String; tags: [String]
-				"text": "{1}: boy do i like beans!",
+			{
+				"text": "{{1.name}}: boy do i like beans!",
+				"source": "Example Book, chapter 3", // optional.
 				"tags": ["shipping", "swearing"] // optional.
 			}
 		]
 	}
 }
 ```
+If you know where an individual prompt came from, add a `source` string to it.
+The generator displays it as plain text after the set title, for example
+“from *a title for this fine collection of prompts*, originally from Example Book, chapter 3”.
+Leave it out to show just the set title.
+
 I'll make an editor for them later.
 
 There's also [promptSetList.json](public/promptSetList.json), containing all the loadable prompt sets.
